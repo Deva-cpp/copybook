@@ -1,0 +1,81 @@
+{
+  "brand": "Copybook",
+  "networks": [
+    {
+      "name": "copybook",
+      "front_man": "copybook_guide",
+      "hocon": "./copybook.network.json",
+      "description": "Ask for a code recipe. I have its packages checked before you install them.",
+      "tags": [
+        "agentified-website",
+        "recipes"
+      ],
+      "sample_queries": [
+        "How do I send a form to a web API in JavaScript?",
+        "Which recipe should I use to read a PDF in Python, the old one or the new one?",
+        "Open the recipe for resizing a photo.",
+        "Is the package in the CSV recipe OK to install?",
+        "Can you run the retry recipe for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://importduty.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only Import Duty, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "copybook",
+    "front_man": "copybook_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f3f8c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "copybook",
+        "front_man": "copybook_guide",
+        "aliases": [
+          "copybook",
+          "copybook_guide"
+        ],
+        "url": "copybook"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_recipes",
+      "read_recipe",
+      "open_recipe"
+    ]
+  }
+}

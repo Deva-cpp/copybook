@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "copybook",
+      "front_man": "copybook_guide",
+      "aliases": [
+        "copybook",
+        "copybook_guide"
+      ],
+      "url": "copybook"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "copybook"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
